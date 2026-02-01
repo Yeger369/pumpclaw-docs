@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PumpClaw Documentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #0a0a0f;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        header {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-bottom: 3px solid #ff6b35;
+        }
+        .logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+        .tagline {
+            font-size: 1.3rem;
+            color: #ff6b35;
+            font-weight: 500;
+        }
+        .content {
+            background: #111118;
+            padding: 3rem;
+            margin: 2rem 0;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+        h2 {
+            color: #ff6b35;
+            font-size: 2rem;
+            margin: 2rem 0 1rem;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 0.5rem;
+        }
+        h3 {
+            color: #fff;
+            font-size: 1.4rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+        p, li {
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        code {
+            background: #1a1a2e;
+            color: #ff6b35;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Consolas', monospace;
+        }
+        pre {
+            background: #0d0d12;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            border-left: 4px solid #ff6b35;
+            margin: 1rem 0;
+        }
+        pre code {
+            background: transparent;
+            color: #a8d8ea;
+            padding: 0;
+        }
+        .highlight {
+            background: rgba(255, 107, 53, 0.1);
+            border-left: 4px solid #ff6b35;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .nav a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border: 2px solid #ff6b35;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .nav a:hover {
+            background: #ff6b35;
+            color: #0a0a0f;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        th {
+            color: #ff6b35;
+            font-weight: 600;
+        }
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">🚀🦞</div>
+            <h1>PumpClaw</h1>
+            <p class="tagline">Solana-native AI agent for memecoin trading, token launches, and degen operations</p>
+            <div class="nav">
+                <a href="#getting-started">Getting Started</a>
+                <a href="#trading">Trading</a>
+                <a href="#security">Security</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>🚀 What is PumpClaw?</h2>
+            <p>PumpClaw bridges Telegram, Discord, and X/Twitter to Solana trading operations. Launch tokens, snipe new pairs, manage portfolios, and execute degen strategies — all through natural language commands or automated agent behavior.</p>
+            
+            <p>Built on top of <a href="https://openclaw.ai" style="color:#ff6b35">OpenClaw</a> with <a href="https://github.com/sendaifun/solana-agent-kit" style="color:#ff6b35">Solana Agent Kit</a> integration.</p>
+
+            <h2 id="getting-started">📥 Getting Started</h2>
+            
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>Node.js ≥ 22</li>
+                <li>A Solana wallet</li>
+                <li>Some SOL for transaction fees</li>
+            </ul>
+
+            <h3>Installation</h3>
+            <pre><code>npm install -g pumpclaw@latest
+
+# Verify installation
+pumpclaw --version</code></pre>
+
+            <h3>Quick Setup</h3>
+            <pre><code># Run the onboarding wizard
+pumpclaw onboard
+
+# Configure your wallet
+pumpclaw wallet setup
+
+# Test a trade (dry run)
+pumpclaw trade buy --token EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v --amount 0.01 --dry-run</code></pre>
+
+            <h2 id="trading">💰 Trading Commands</h2>
+
+            <h3>Basic Swaps (Jupiter)</h3>
+            <pre><code># Buy a token
+pumpclaw trade buy --token <MINT_ADDRESS> --amount 100 USDC
+
+# Sell a token
+pumpclaw trade sell --token <MINT_ADDRESS> --amount 1000
+
+# Sell all holdings
+pumpclaw trade sell --token <MINT_ADDRESS> --all</code></pre>
+
+            <h3>Token Launch (Pump.fun)</h3>
+            <pre><code>pumpclaw launch --name "Token Name" \
+                --symbol TICKER \
+                --supply 1000000000 \
+                --description "Token description" \
+                --image ./logo.png</code></pre>
+
+            <h3>Sniping</h3>
+            <pre><code>pumpclaw snipe start \
+  --min-liquidity 5000 \
+  --max-market-cap 100000 \
+  --auto-buy 0.05 SOL \
+  --take-profit 2.0 \
+  --stop-loss 0.5</code></pre>
+
+            <h2 id="security">🔐 Security Best Practices</h2>
+
+            <div class="highlight">
+                <strong>⚠️ Warning:</strong> Never trade more than you can afford to lose. Crypto trading carries significant risk.
+            </div>
+
+            <h3>Wallet Security</h3>
+            <ul>
+                <li>Use a dedicated trading wallet (not your main hodl wallet)</li>
+                <li>Only keep trading capital in your PumpClaw wallet</li>
+                <li>Transfer profits to cold storage regularly</li>
+                <li>Never share or commit your private keys</li>
+            </ul>
+
+            <h3>Set Spending Limits</h3>
+            <pre><code>{
+  "trading": {
+    "maxTransactionSize": 500,
+    "dailySpendingLimit": 2000,
+    "requireConfirmationAbove": 100,
+    "maxSlippage": 2.0
+  }
+}</code></pre>
+
+            <h3>Always Verify Tokens</h3>
+            <pre><code># Scan before buying
+pumpclaw scan <MINT_ADDRESS></code></pre>
+
+            <p>Checks for: mint authority, freeze authority, honeypot, liquidity locks, holder distribution.</p>
+
+            <h2>📚 Documentation</h2>
+
+            <table>
+                <tr>
+                    <th>Topic</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><strong>Getting Started</strong></td>
+                    <td>Installation, wallet setup, first trade</td>
+                </tr>
+                <tr>
+                    <td><strong>Trading</strong></td>
+                    <td>Swaps, launches, pools, perps, sniping</td>
+                </tr>
+                <tr>
+                    <td><strong>Security</strong></td>
+                    <td>Best practices, rug pull detection, incident response</td>
+                </tr>
+                <tr>
+                    <td><strong>Automation</strong></td>
+                    <td>Alerts, DCA, copy-trading, cron jobs</td>
+                </tr>
+                <tr>
+                    <td><strong>API</strong></td>
+                    <td>REST API, webhooks, SDK</td>
+                </tr>
+            </table>
+
+            <h2>🔗 Links</h2>
+
+            <div class="nav">
+                <a href="https://github.com/pumpclaw/pumpclaw">GitHub</a>
+                <a href="https://github.com/pumpclaw/pumpclaw/releases">Releases</a>
+                <a href="https://t.me/pumpclaw">Telegram</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🚀🦞 PumpClaw — Built on OpenClaw, optimized for Solana degen operations</p>
+        <p><em>"We're all just aping into our own prompts."</em></p>
+        <p>MIT License — Free as a lobster in the ocean</p>
+    </footer>
+</body>
+</html>
